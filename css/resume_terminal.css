@@ -1,0 +1,1557 @@
+/* ==================================================
+   TERMINAL RESUME
+   Retro Tech / Amber Orange
+   ================================================== */
+
+
+/* ==============================
+   01. Global
+============================== */
+
+:root {
+    --primary-color: #E9A66F;
+    --secondary-color: #D98D52;
+    --highlight-color: #FFC58F;
+
+    --bg-color: #0F0D0B;
+    --bg-dark: #17130F;
+    --bg-panel: #211A14;
+    --bg-card: #292019;
+
+    --text-color: #F5EFE5;
+    --text-secondary: #B8A18B;
+    --text-muted: #806F60;
+
+    --border-color: #594332;
+    --border-light: rgba(233, 166, 111, .25);
+
+    --success-color: #A7C98B;
+    --danger-color: #D77A62;
+
+    --shadow-color: rgba(0, 0, 0, .45);
+
+    --font-main: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --font-code: "Consolas", "Courier New", monospace;
+
+    --transition: .3s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+}
+
+::selection {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+
+/* ==============================
+   02. Background Effects
+   CRT Noise / Scanlines / Signal
+============================== */
+
+body {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(233, 166, 111, .14),
+            transparent 55%),
+        radial-gradient(ellipse at 0% 50%,
+            rgba(217, 141, 82, .07),
+            transparent 45%),
+        var(--bg-color);
+}
+
+/* CRT 雜訊顆粒 + 掃描線 */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+
+    background-image:
+        radial-gradient(rgba(255, 220, 180, .32) .8px,
+            transparent 1px),
+        repeating-linear-gradient(0deg,
+            rgba(255, 255, 255, .055) 0px,
+            rgba(255, 255, 255, .055) 1px,
+            transparent 1px,
+            transparent 3px);
+
+    background-size: 4px 4px, 100% 3px;
+    opacity: .24;
+
+    animation: crtNoise .18s steps(2) infinite;
+    mix-blend-mode: screen;
+}
+
+/* 移動掃描光束 + 螢幕閃爍 */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+
+    background:
+        linear-gradient(180deg,
+            transparent 0%,
+            rgba(233, 166, 111, .09) 50%,
+            transparent 100%);
+
+    background-size: 100% 220px;
+    background-repeat: repeat-y;
+
+    opacity: .4;
+    animation:
+        crtScan 8s linear infinite,
+        crtFlicker 4s ease-in-out infinite;
+}
+
+/* 雜訊位移 */
+@keyframes crtNoise {
+    0% {
+        background-position: 0 0, 0 0;
+    }
+
+    25% {
+        background-position: 2px 1px, 0 1px;
+    }
+
+    50% {
+        background-position: -2px 2px, 0 2px;
+    }
+
+    75% {
+        background-position: 1px -2px, 0 1px;
+    }
+
+    100% {
+        background-position: 0 0, 0 0;
+    }
+}
+
+/* 掃描光束由上往下移動 */
+@keyframes crtScan {
+    from {
+        background-position: 0 -220px;
+    }
+
+    to {
+        background-position: 0 100vh;
+    }
+}
+
+/* 輕微訊號閃爍 */
+@keyframes crtFlicker {
+
+    0%,
+    100% {
+        opacity: .3;
+    }
+
+    48% {
+        opacity: .42;
+    }
+
+    50% {
+        opacity: .27;
+    }
+
+    52% {
+        opacity: .4;
+    }
+}
+
+/* 終端機視窗光暈 */
+.terminal-window {
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .45),
+        0 0 20px rgba(233, 166, 111, .06);
+}
+
+/* 尊重使用者的減少動態效果設定 */
+@media (prefers-reduced-motion: reduce) {
+
+    body::before,
+    body::after {
+        animation: none !important;
+    }
+}
+
+
+/* ==============================
+   03. Navbar
+============================== */
+
+.navbar {
+    background-color: rgba(15, 13, 11, .95);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    padding: 12px 0;
+}
+
+.navbar-brand {
+    color: var(--primary-color) !important;
+    font-family: var(--font-code);
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.navbar-brand::before {
+    content: "> ";
+    color: var(--highlight-color);
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-secondary);
+    font-family: var(--font-code);
+    font-size: .85rem;
+    letter-spacing: 1px;
+    padding: 10px 15px !important;
+    transition: var(--transition);
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--primary-color);
+}
+
+.navbar-toggler {
+    border-color: var(--border-color);
+}
+
+.navbar-toggler-icon {
+    filter: invert(75%) sepia(30%) saturate(600%);
+}
+
+
+/* ==============================
+   04. Common Section
+============================== */
+
+.resume-section {
+    padding: 100px 0;
+    position: relative;
+}
+
+.section-header {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    display: block;
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .8rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    color: var(--text-color);
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.section-title::before {
+    content: "# ";
+    color: var(--primary-color);
+    font-family: var(--font-code);
+}
+
+.section-description {
+    color: var(--text-secondary);
+    font-size: .95rem;
+    line-height: 1.9;
+}
+
+
+/* ==============================
+   05. Terminal Window
+============================== */
+
+.terminal-window {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px var(--shadow-color);
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 12px 18px;
+    background-color: #30241B;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 7px;
+}
+
+.terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+}
+
+.terminal-dot:nth-child(1) {
+    background-color: #D77A62;
+}
+
+.terminal-dot:nth-child(2) {
+    background-color: #E9B66F;
+}
+
+.terminal-dot:nth-child(3) {
+    background-color: #A7C98B;
+}
+
+.terminal-title {
+    color: var(--text-secondary);
+    font-family: var(--font-code);
+    font-size: .75rem;
+    letter-spacing: 1px;
+}
+
+.terminal-body {
+    padding: 30px;
+}
+
+.terminal-line {
+    color: var(--text-secondary);
+    font-family: var(--font-code);
+    font-size: .9rem;
+    margin-bottom: 10px;
+}
+
+.terminal-prompt {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.terminal-highlight {
+    color: var(--highlight-color);
+}
+
+.terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 17px;
+    background-color: var(--primary-color);
+    vertical-align: middle;
+    animation: cursorBlink 1s steps(2) infinite;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* ==============================
+   06. Hero
+============================== */
+
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 110px 0 90px;
+
+    background:
+        radial-gradient(circle at 80% 30%,
+            rgba(233, 166, 111, .12),
+            transparent 35%),
+        var(--bg-dark);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--success-color);
+    font-family: var(--font-code);
+    font-size: .8rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--success-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--success-color);
+}
+
+.hero h1 {
+    color: var(--text-color);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--primary-color);
+}
+
+.hero-subtitle {
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 650px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 2;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 6px;
+
+    box-shadow: 0 0 30px rgba(233, 166, 111, .15);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+
+/* ==============================
+   07. Buttons
+============================== */
+
+.btn-terminal {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 25px;
+    color: var(--bg-color);
+    background-color: var(--primary-color);
+
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+
+    font-family: var(--font-code);
+    font-size: .85rem;
+    letter-spacing: 1px;
+
+    transition: var(--transition);
+}
+
+.btn-terminal:hover {
+    color: var(--bg-color);
+    background-color: var(--highlight-color);
+    border-color: var(--highlight-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(233, 166, 111, .2);
+}
+
+.btn-terminal-outline {
+    color: var(--primary-color);
+    background-color: transparent;
+}
+
+.btn-terminal-outline:hover {
+    color: var(--bg-color);
+    background-color: var(--primary-color);
+}
+
+
+/* ==============================
+   08. Profile Roller
+============================== */
+
+.roller-section {
+    padding: 90px 0;
+    background-color: var(--bg-color);
+}
+
+.roller-card {
+    position: relative;
+    min-height: 250px;
+    overflow: hidden;
+
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    transition: var(--transition);
+}
+
+.roller-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+    transform: translateY(-5px);
+}
+
+/* 展開後的內容 */
+
+.roller-content {
+    position: relative;
+    z-index: 1;
+    min-height: 250px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.roller-content p {
+    color: var(--text-secondary);
+    font-size: .9rem;
+    line-height: 1.9;
+}
+
+.roller-content .roller-link {
+    display: inline-block;
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .8rem;
+    margin-top: 15px;
+}
+
+/* 預設卷軸覆蓋層 */
+
+.roller-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 30px;
+
+    background-color: var(--bg-panel);
+    border-radius: 6px;
+
+    transition: transform .6s ease;
+}
+
+.roller-number {
+    display: block;
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .85rem;
+    margin-bottom: 20px;
+}
+
+.roller-overlay h3 {
+    color: var(--text-color);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.roller-access {
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .8rem;
+    margin-top: 15px;
+}
+
+/* Four Directions Roller */
+
+.roller-top .roller-overlay {
+    transform: translateY(0);
+}
+
+.roller-bottom .roller-overlay {
+    transform: translateY(0);
+}
+
+.roller-left .roller-overlay {
+    transform: translateX(0);
+}
+
+.roller-right .roller-overlay {
+    transform: translateX(0);
+}
+
+/* Hover 卷軸移出 */
+
+.roller-top:hover .roller-overlay {
+    transform: translateY(-100%);
+}
+
+.roller-bottom:hover .roller-overlay {
+    transform: translateY(100%);
+}
+
+.roller-left:hover .roller-overlay {
+    transform: translateX(-100%);
+}
+
+.roller-right:hover .roller-overlay {
+    transform: translateX(100%);
+}
+
+
+/* ==============================
+   09. Skills
+============================== */
+
+.skill-panel {
+    height: 100%;
+    padding: 30px;
+
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    transition: var(--transition);
+}
+
+.skill-panel:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-4px);
+}
+
+.skill-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.skill-heading i {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.skill-heading h3 {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.skill-item {
+    margin-bottom: 20px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.skill-info span:first-child {
+    color: var(--text-secondary);
+    font-size: .9rem;
+}
+
+.skill-info span:last-child {
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .8rem;
+}
+
+.skill-bar {
+    height: 6px;
+    overflow: hidden;
+    background-color: #403329;
+    border-radius: 10px;
+}
+
+.skill-progress {
+    height: 100%;
+    width: var(--skill-level, 0%);
+    background: linear-gradient(90deg,
+            var(--secondary-color),
+            var(--highlight-color));
+    border-radius: 10px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    padding: 5px 12px;
+    color: var(--primary-color);
+    background-color: rgba(233, 166, 111, .08);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+
+    font-family: var(--font-code);
+    font-size: .75rem;
+}
+
+
+/* ==============================
+   10. Project Archive
+============================== */
+
+.project-section {
+    background-color: var(--bg-dark);
+}
+
+.project-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.project-count {
+    color: var(--text-secondary);
+    font-family: var(--font-code);
+    font-size: .8rem;
+}
+
+.project-count span {
+    color: var(--primary-color);
+}
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.project-filter {
+    padding: 8px 16px;
+
+    color: var(--text-secondary);
+    background-color: transparent;
+
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+
+    font-family: var(--font-code);
+    font-size: .8rem;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.project-filter:hover,
+.project-filter.active {
+    color: var(--bg-color);
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+
+/* Project Card */
+
+.project-card {
+    height: 100%;
+    overflow: hidden;
+
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px var(--shadow-color);
+}
+
+.project-image-wrap {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-card);
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    transition: transform .5s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.05);
+}
+
+.project-image-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    padding: 4px 10px;
+    color: var(--bg-color);
+    background-color: var(--primary-color);
+
+    font-family: var(--font-code);
+    font-size: .7rem;
+}
+
+.project-content {
+    padding: 22px;
+}
+
+.project-index {
+    display: block;
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .75rem;
+    margin-bottom: 10px;
+}
+
+.project-content h3 {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.project-content p {
+    color: var(--text-secondary);
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.project-tag {
+    padding: 4px 9px;
+    color: var(--primary-color);
+    background-color: rgba(233, 166, 111, .08);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+
+    font-family: var(--font-code);
+    font-size: .7rem;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .8rem;
+    margin-top: 10px;
+}
+
+.project-link:hover {
+    color: var(--highlight-color);
+}
+
+
+/* Featured Project */
+
+.project-card.featured {
+    border-color: var(--primary-color);
+}
+
+.project-card.featured .project-image-label {
+    background-color: var(--highlight-color);
+}
+
+/* Project Dropdown */
+
+.project-content .dropdown-menu {
+    background-color: #1c1c1c;
+    border: 1px solid #ff7a00;
+    border-radius: 6px;
+    padding: 6px;
+    min-width: 180px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Dropdown Item */
+
+.project-content .dropdown-item {
+    color: #e5e5e5;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 12px;
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+
+.project-content .dropdown-item:hover,
+.project-content .dropdown-item:focus {
+    background-color: #ff7a00;
+    color: #111;
+}
+
+/* Active */
+
+.project-content .dropdown-item:active {
+    background-color: #e66e00;
+    color: #111;
+}
+
+/* ==============================
+   11. Modal
+============================== */
+
+.modal-content {
+    color: var(--text-color);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.modal-header {
+    background-color: #30241B;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title {
+    color: var(--primary-color);
+    font-family: var(--font-code);
+}
+
+.modal-body {
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+.modal-project-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+/* Modal 專案詳細截圖 */
+
+.modal-gallery-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+/* Image Lightbox */
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.92);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+
+    padding: 40px;
+}
+
+.image-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.image-lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    background: none;
+    border: none;
+    color: #fff;
+
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+    .image-lightbox {
+        padding: 15px;
+    }
+
+    .image-lightbox img {
+        max-width: 100%;
+    }
+}
+
+/* ==============================
+   12. Timeline
+============================== */
+
+.timeline {
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: var(--border-color);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 55px;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    z-index: 2;
+
+    width: 13px;
+    height: 13px;
+
+    background-color: var(--primary-color);
+    border: 3px solid var(--bg-color);
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px rgba(233, 166, 111, .5);
+    transform: translateX(-50%);
+}
+
+.timeline-card {
+    padding: 25px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.timeline-card:hover {
+    border-color: var(--primary-color);
+}
+
+.timeline-date {
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .8rem;
+    margin-bottom: 12px;
+}
+
+.timeline-card h3 {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.timeline-card p {
+    color: var(--text-secondary);
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+.timeline-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+
+/* ==============================
+   13. Career Objective
+============================== */
+
+.career-section {
+    padding: 90px 0;
+    background-color: var(--bg-color);
+}
+
+/* 職涯目標介紹 */
+
+.career-intro {
+    padding: 40px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 6px;
+}
+
+.career-label {
+    display: block;
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .85rem;
+    margin-bottom: 15px;
+}
+
+.career-intro h3 {
+    color: var(--text-color);
+    font-family: var(--font-code);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.career-intro p {
+    color: var(--text-secondary);
+    font-size: .95rem;
+    line-height: 2;
+    margin-bottom: 0;
+}
+
+/* 職涯方向卡片 */
+
+.career-card {
+    height: 100%;
+    padding: 30px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.career-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+}
+
+.career-number {
+    display: block;
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .8rem;
+    margin-bottom: 20px;
+}
+
+.career-card h4 {
+    color: var(--text-color);
+    font-size: 1.15rem;
+    margin-bottom: 15px;
+}
+
+.career-card h4 i {
+    color: var(--primary-color);
+}
+
+.career-card p {
+    color: var(--text-secondary);
+    font-size: .9rem;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+/* 底部聯絡連結 */
+
+.career-footer {
+    margin-top: 50px;
+}
+
+.career-footer span {
+    display: block;
+    color: var(--text-secondary);
+    font-family: var(--font-code);
+    font-size: .8rem;
+    margin-bottom: 15px;
+}
+
+.career-link {
+    display: inline-block;
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: .9rem;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.career-link:hover {
+    color: var(--text-color);
+}
+
+
+/* ==============================
+   14. Contact
+============================== */
+
+.contact-section {
+    background-color: var(--bg-dark);
+}
+
+.contact-panel {
+    padding: 40px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    color: var(--primary-color);
+    background-color: rgba(233, 166, 111, .08);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.contact-info span {
+    display: block;
+    color: var(--text-muted);
+    font-family: var(--font-code);
+    font-size: .75rem;
+}
+
+.contact-info p {
+    color: var(--text-color);
+    font-size: .9rem;
+    margin: 3px 0 0;
+}
+
+
+/* Form */
+
+.form-label {
+    color: var(--text-secondary);
+    font-size: .85rem;
+}
+
+.form-control,
+.form-select {
+    color: var(--text-color);
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 11px 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--text-color);
+    background-color: var(--bg-dark);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 .2rem rgba(233, 166, 111, .15);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.form-select option {
+    color: var(--text-color);
+    background-color: var(--bg-dark);
+}
+
+
+/* ==============================
+   14. Footer
+============================== */
+
+.footer {
+    padding: 35px 20px;
+    background-color: #0A0807;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.footer-brand {
+    color: var(--primary-color);
+    font-family: var(--font-code);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: .85rem;
+    margin-bottom: 15px;
+}
+
+.footer small {
+    color: var(--text-muted);
+    font-family: var(--font-code);
+    font-size: .7rem;
+}
+
+
+/* ==============================
+   15. Animation
+============================== */
+
+.fade-up {
+    animation: fadeUp .8s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glow-text {
+    text-shadow: 0 0 12px rgba(233, 166, 111, .35);
+}
+
+
+/* ==============================
+   16. RWD
+============================== */
+
+@media (max-width: 991.98px) {
+
+    .hero {
+        min-height: auto;
+        padding: 90px 0;
+    }
+
+    .hero-image {
+        max-width: 250px;
+        margin: 40px auto 0;
+    }
+
+    .resume-section {
+        padding: 75px 0;
+    }
+
+    .timeline::before {
+        left: 15px;
+    }
+
+    .timeline-dot {
+        left: 15px;
+    }
+
+    .timeline-item {
+        padding-left: 45px;
+    }
+}
+
+
+@media (max-width: 767.98px) {
+
+    .hero {
+        padding: 75px 0;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: 0 auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        letter-spacing: 1px;
+    }
+
+    .section-header {
+        margin-bottom: 35px;
+    }
+
+    .section-title {
+        font-size: 1.7rem;
+    }
+
+    .terminal-body {
+        padding: 20px;
+    }
+
+    .roller-content {
+        padding: 25px;
+    }
+
+    .project-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .project-filters {
+        width: 100%;
+    }
+
+    .project-filter {
+        font-size: .75rem;
+        padding: 7px 11px;
+    }
+
+    .contact-panel {
+        padding: 25px;
+    }
+}
+
+
+@media (max-width: 575.98px) {
+
+    .resume-section {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero-subtitle {
+        font-size: .8rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-image {
+        max-width: 210px;
+    }
+
+    .terminal-header {
+        padding: 10px 12px;
+    }
+
+    .terminal-title {
+        font-size: .65rem;
+    }
+
+    .terminal-body {
+        padding: 16px;
+    }
+
+    .terminal-line {
+        font-size: .8rem;
+    }
+
+    .timeline-item {
+        padding-left: 35px;
+    }
+
+    .timeline-card {
+        padding: 20px;
+    }
+
+    .contact-panel {
+        padding: 20px;
+    }
+}
+
+
+/* ==============================
+   17. Reduced Motion
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -236,6 +236,7 @@
         function showdata(data) {
             // 成功的話將資料呈現於console
             console.log(data);
+            $("#mytbody").empty();
             data.forEach(function (item) {
                 console.log(item.Name);
                 const strHTML =

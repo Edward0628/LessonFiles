@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS ERP - 產品管理系統 - C</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/erp.css">
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar d-none d-lg-flex">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-cubes-stacked"></i>
+                </div>
+                <div>
+                    <div class="brand-title">NEXUS ERP</div>
+                    <div class="brand-subtitle">ENTERPRISE SYSTEM</div>
+                </div>
+            </div>
+
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-section-title">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+                <a href="1110 CRUD-C (ChatGPT).html" class="sidebar-link active">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>產品建檔</span>
+                </a>
+                <a href="1110 CRUD-R (ChatGPT).html" class="sidebar-link">
+                    <i class="fa-solid fa-list"></i>
+                    <span>產品列表</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-system-status">
+                    <span class="status-dot"></span>
+                    <span>本機開發環境</span>
+                </div>
+                <div class="sidebar-version">ERP System · 2026</div>
+            </div>
+        </aside>
+
+        <!-- Mobile Sidebar -->
+        <div class="offcanvas offcanvas-start mobile-sidebar d-lg-none"
+            tabindex="-1" id="mobileSidebar">
+
+            <div class="offcanvas-header">
+                <div class="sidebar-brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-cubes-stacked"></i>
+                    </div>
+                    <div>
+                        <div class="brand-title">NEXUS ERP</div>
+                        <div class="brand-subtitle">ENTERPRISE SYSTEM</div>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"></button>
+            </div>
+
+            <div class="offcanvas-body">
+                <div class="sidebar-section-title">MAIN MENU</div>
+                <nav class="sidebar-nav">
+                    <a href="1110 CRUD-C (ChatGPT).html" class="sidebar-link active">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>產品建檔</span>
+                    </a>
+                    <a href="1110 CRUD-R (ChatGPT).html" class="sidebar-link">
+                        <i class="fa-solid fa-list"></i>
+                        <span>產品列表</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn sidebar-toggle d-lg-none" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="breadcrumb-area">
+                        <span>系統管理</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <strong>產品管理</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="environment-label">
+                        <span class="status-dot"></span>
+                        LOCAL SERVER
+                    </div>
+                    <div class="topbar-divider"></div>
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <div class="user-name">系統管理員</div>
+                            <div class="user-role">Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content-container">
+
+                <!-- Page Header -->
+                <section class="page-header">
+                    <div>
+                        <div class="page-eyebrow">PRODUCT MANAGEMENT</div>
+                        <h1 class="page-title">產品管理</h1>
+                        <p class="page-description">
+                            建立產品基本資料，管理企業產品資訊。
+                        </p>
+                    </div>
+
+                    <div class="page-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>2026 / 11 / 12</span>
+                    </div>
+                </section>
+
+                <div class="row g-4">
+
+                    <!-- Product Form -->
+                    <div class="col-xl-8">
+
+                        <section class="erp-card" id="product-form">
+
+                            <div class="card-heading">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="heading-icon">
+                                        <i class="fa-solid fa-file-circle-plus"></i>
+                                    </div>
+                                    <div>
+                                        <h2 class="card-title">新增產品資料</h2>
+                                        <p class="card-subtitle">
+                                            請填寫以下欄位建立產品資料
+                                        </p>
+                                    </div>
+                                </div>
+                                <span class="required-label">
+                                    <span>*</span> 必填欄位
+                                </span>
+                            </div>
+
+                            <div class="card-content">
+
+                                <!-- Product Basic Information -->
+                                <div class="form-section-title">
+                                    <span class="section-number">01</span>
+                                    產品基本資料
+                                </div>
+
+                                <!-- Product Name -->
+                                <div class="mb-4">
+                                    <label for="pname" class="form-label">
+                                        產品名稱 <span class="required-mark">*</span>
+                                    </label>
+                                    <input type="text" class="form-control"
+                                        placeholder="請輸入產品名稱" id="pname">
+                                    <div class="form-text">
+                                        名稱長度須為 2～6 個字。
+                                    </div>
+                                    <div class="valid-feedback">符合規定</div>
+                                    <div class="invalid-feedback">
+                                        請輸入 2～6 個字的產品名稱。
+                                    </div>
+                                </div>
+
+                                <!-- Price -->
+                                <div class="mb-4">
+                                    <label for="price" class="form-label">
+                                        產品價格 <span class="required-mark">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">NT$</span>
+                                        <input type="number" class="form-control"
+                                            id="price" min="1" max="1000"
+                                            step="any" value="500">
+                                    </div>
+                                    <div class="form-text">
+                                        價格範圍：1～1000。
+                                    </div>
+                                    <div class="valid-feedback">價格符合規定</div>
+                                    <div class="invalid-feedback">
+                                        請輸入 1～1000 之間的價格。
+                                    </div>
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="num" class="form-label mb-0">
+                                            產品數量
+                                        </label>
+                                        <div class="quantity-value">
+                                            <span id="num-text">50</span>
+                                            <small>個</small>
+                                        </div>
+                                    </div>
+
+                                    <input type="range" class="form-range"
+                                        min="1" max="100" step="0"
+                                        value="50" id="num">
+
+                                    <div class="range-labels">
+                                        <span>0 個</span>
+                                        <span>100 個</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-section-divider"></div>
+
+                                <!-- Additional Information -->
+                                <div class="form-section-title">
+                                    <span class="section-number">02</span>
+                                    產品分類與備註
+                                </div>
+
+                                <!-- Category -->
+                                <div class="mb-4">
+                                    <label for="category" class="form-label">
+                                        產品分類 <span class="required-mark">*</span>
+                                    </label>
+                                    <select id="category" class="form-select">
+                                        <option value="" disabled selected>
+                                            請選擇產品類別
+                                        </option>
+                                        <option value="肉類">肉類</option>
+                                        <option value="海鮮類">海鮮類</option>
+                                        <option value="蛋奶類">蛋奶類</option>
+                                        <option value="蔬菜類">蔬菜類</option>
+                                        <option value="飲料類">飲料類</option>
+                                    </select>
+                                    <div class="valid-feedback">已選擇產品分類</div>
+                                    <div class="invalid-feedback">請選擇產品分類。</div>
+                                </div>
+
+                                <!-- Remark -->
+                                <div class="mb-2">
+                                    <label for="remark" class="form-label">
+                                        產品備註 <span class="required-mark">*</span>
+                                    </label>
+                                    <textarea id="remark" class="form-control"
+                                        rows="3"
+                                        placeholder="請輸入產品注意事項（2～10 個字）"></textarea>
+                                    <div class="form-text">
+                                        請輸入 2～10 個字。
+                                    </div>
+                                    <div class="valid-feedback">符合規定</div>
+                                    <div class="invalid-feedback">
+                                        備註長度須為 2～10 個字。
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Form Footer -->
+                            <div class="card-footer-actions">
+                                <button type="button" class="btn btn-light btn-cancel"
+                                    id="reset-btn">
+                                    <i class="fa-solid fa-rotate-left me-2"></i>重設
+                                </button>
+                                <button type="button" class="btn btn-primary btn-submit"
+                                    id="ok-btn">
+                                    確認資料
+                                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+
+                        </section>
+                    </div>
+
+                    <!-- Right Information Panel -->
+                    <div class="col-xl-4">
+
+                        <section class="info-card mb-4">
+                            <div class="info-card-heading">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                建檔流程
+                            </div>
+
+                            <div class="process-list">
+                                <div class="process-item">
+                                    <div class="process-number">1</div>
+                                    <div>
+                                        <div class="process-title">填寫產品資料</div>
+                                        <div class="process-description">
+                                            輸入產品名稱、價格及其他資訊。
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="process-line"></div>
+
+                                <div class="process-item">
+                                    <div class="process-number">2</div>
+                                    <div>
+                                        <div class="process-title">確認資料內容</div>
+                                        <div class="process-description">
+                                            檢查資料正確後再進行送出。
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="process-line"></div>
+
+                                <div class="process-item">
+                                    <div class="process-number">3</div>
+                                    <div>
+                                        <div class="process-title">完成產品建檔</div>
+                                        <div class="process-description">
+                                            系統將資料寫入產品資料庫。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="notice-card" id="guide">
+                            <div class="notice-icon">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </div>
+                            <div>
+                                <h3>操作提醒</h3>
+                                <ul>
+                                    <li>產品名稱須為 2～6 個字。</li>
+                                    <li>產品價格須介於 0～500。</li>
+                                    <li>產品數量須介於 0～100。</li>
+                                    <li>請選擇正確的產品分類。</li>
+                                    <li>產品備註須為 2～10 個字。</li>
+                                    <li>送出前請再次確認資料。</li>
+                                </ul>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+
+                <!-- Confirmation Area -->
+                <div class="row mt-4">
+                    <div class="col-xl-8">
+                        <section class="erp-card confirmation-card d-none"
+                            id="showmsg">
+                        </section>
+                    </div>
+                </div>
+
+                <footer class="page-footer">
+                    <span>© 2026 NEXUS ERP System</span>
+                    <span>Product Management Module</span>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Flask API -->
+    <script>
+        const API_URL = "http://192.168.10.2:8080/product";
+    </script>
+    <!-- 監聽 -->
+    <script>
+
+        // 表單驗證旗標
+        let flag_pname = false;
+        let flag_price = true;
+        let flag_category = false;
+        let flag_remark = false;
+
+        $(function () {
+
+            // 產品名稱驗證
+            $("#pname").on("input change", function () {
+
+                const value = $(this).val().trim();
+
+                if (value.length >= 2 && value.length <= 6) {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                    flag_pname = true;
+                } else {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    flag_pname = false;
+                }
+            });
+
+
+            // 產品價格驗證
+            $("#price").on("input change", function () {
+
+                const value = Number($(this).val());
+
+                if (
+                    $(this).val() !== "" &&
+                    Number.isFinite(value) &&
+                    value >= 0 &&
+                    value <= 500
+                ) {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                    flag_price = true;
+                } else {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    flag_price = false;
+                }
+            });
+
+
+            // 產品數量
+            $("#num").on("input", function () {
+
+                $("#num-text").text($(this).val());
+
+            });
+
+
+            // 產品分類驗證
+            $("#category").on("change", function () {
+
+                if ($(this).val() !== "") {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                    flag_category = true;
+                } else {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    flag_category = false;
+                }
+
+            });
+
+
+            // 產品備註驗證
+            $("#remark").on("input change", function () {
+
+                const value = $(this).val().trim();
+
+                if (value.length >= 2 && value.length <= 10) {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                    flag_remark = true;
+                } else {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                    flag_remark = false;
+                }
+
+            });
+
+
+            // HTML 特殊字元處理，避免使用者輸入內容被當成 HTML
+            function escapeHTML(value) {
+
+                return String(value)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+
+            }
+
+
+            // 重設表單
+            function resetForm() {
+
+                $("#pname").val("").removeClass("is-valid is-invalid");
+                $("#price").val("50").removeClass("is-valid is-invalid");
+                $("#num").val("50");
+                $("#num-text").text("50");
+                $("#category").val("").removeClass("is-valid is-invalid");
+                $("#remark").val("").removeClass("is-valid is-invalid");
+
+                flag_pname = false;
+                flag_price = true;
+                flag_category = false;
+                flag_remark = false;
+
+                $("#showmsg").addClass("d-none").empty();
+
+            }
+
+
+            // 重設按鈕
+            $("#reset-btn").on("click", function () {
+
+                resetForm();
+
+            });
+
+
+            // 確認資料按鈕
+            $("#ok-btn").on("click", function () {
+
+                if (
+                    flag_pname &&
+                    flag_price &&
+                    flag_category &&
+                    flag_remark
+                ) {
+
+                    const pname = $("#pname").val().trim();
+                    const price = Number($("#price").val());
+                    const num = Number($("#num").val());
+                    const category = $("#category").val();
+                    const remark = $("#remark").val().trim();
+
+                    // 整理確認資料畫面
+                    let strHTML = `
+
+                        <div class="card-heading">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="heading-icon">
+                                    <i class="fa-solid fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <h2 class="card-title">確認產品資料</h2>
+                                    <p class="card-subtitle">
+                                        請再次確認以下資料是否正確
+                                    </p>
+                                </div>
+                            </div>
+
+                            <span class="badge text-bg-warning">
+                                待確認
+                            </span>
+                        </div>
+
+                        <div class="card-content">
+
+                            <div class="alert alert-info d-flex align-items-center gap-2 mb-4">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>確認無誤後，請按下方「確認送出」完成產品建檔。</span>
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <div class="border rounded-3 p-3 h-100">
+                                        <div class="text-secondary small mb-2">
+                                            <i class="fa-solid fa-box me-2"></i>產品名稱
+                                        </div>
+                                        <div class="fw-bold fs-5">
+                                            ${escapeHTML(pname)}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="border rounded-3 p-3 h-100">
+                                        <div class="text-secondary small mb-2">
+                                            <i class="fa-solid fa-tag me-2"></i>產品分類
+                                        </div>
+                                        <div class="fw-bold fs-5">
+                                            ${escapeHTML(category)}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="border rounded-3 p-3 h-100">
+                                        <div class="text-secondary small mb-2">
+                                            <i class="fa-solid fa-dollar-sign me-2"></i>產品價格
+                                        </div>
+                                        <div class="fw-bold fs-5">
+                                            NT$ ${price}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="border rounded-3 p-3 h-100">
+                                        <div class="text-secondary small mb-2">
+                                            <i class="fa-solid fa-boxes-stacked me-2"></i>產品數量
+                                        </div>
+                                        <div class="fw-bold fs-5">
+                                            ${num} 個
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="border rounded-3 p-3">
+                                        <div class="text-secondary small mb-2">
+                                            <i class="fa-solid fa-note-sticky me-2"></i>產品備註
+                                        </div>
+                                        <div class="fw-medium">
+                                            ${escapeHTML(remark)}
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer-actions">
+
+                            <button type="button"
+                                class="btn btn-light btn-cancel"
+                                id="cancel-confirm-btn">
+                                <i class="fa-solid fa-pen me-2"></i>
+                                返回修改
+                            </button>
+
+                            <button type="button"
+                                class="btn btn-success"
+                                id="send-btn">
+                                <i class="fa-solid fa-check me-2"></i>
+                                確認送出
+                            </button>
+
+                        </div>
+
+                    `;
+
+                    $("#showmsg").html(strHTML);
+                    $("#showmsg").removeClass("d-none");
+
+                    // 捲動至確認資料區
+                    $("html, body").animate({
+                        scrollTop: $("#showmsg").offset().top - 30
+                    }, 400);
+
+                } else {
+
+                    Swal.fire({
+                        title: "欄位錯誤！",
+                        text: "請確認所有必填欄位均符合規定。",
+                        icon: "error"
+                    });
+
+                }
+
+            });
+
+
+            // 返回修改
+            $("#showmsg").on("click", "#cancel-confirm-btn", function () {
+
+                $("#showmsg").addClass("d-none").empty();
+
+                $("html, body").animate({
+                    scrollTop: $("#product-form").offset().top - 20
+                }, 400);
+
+            });
+
+
+            // 確認送出
+            $("#showmsg").on("click", "#send-btn", function () {
+
+                // 再次取得表單資料
+                const dataJSON = {
+
+                    name: $("#pname").val().trim(),
+                    category: $("#category").val(),
+                    price: Number($("#price").val()),
+                    num: Number($("#num").val()),
+                    remark: $("#remark").val().trim()
+
+                };
+
+                console.log("準備送出的資料：", dataJSON);
+                console.log("JSON 格式：", JSON.stringify(dataJSON));
+
+
+                // 防止重複點擊
+                $("#send-btn").prop("disabled", true);
+
+
+                // 傳送資料至 Flask API
+                $.ajax({
+
+                    type: "POST",
+
+                    url: API_URL,
+
+                    dataType: "json",
+
+                    contentType: "application/json",
+
+                    data: JSON.stringify(dataJSON),
+
+                    success: function (data) {
+
+                        console.log("新增成功：", data);
+
+                        Swal.fire({
+                            title: "新增成功！",
+                            text: "產品資料已成功建立。",
+                            icon: "success"
+                        });
+
+                        // 清除表單與確認區
+                        resetForm();
+
+                    },
+
+                    error: function (xhr) {
+
+                        console.error("新增失敗");
+                        console.error("HTTP 狀態碼：", xhr.status);
+                        console.error("後端回應：", xhr.responseText);
+
+                        let errorMessage = "無法連接至後端 API。";
+
+                        if (xhr.responseJSON) {
+
+                            errorMessage =
+                                xhr.responseJSON.error ||
+                                xhr.responseJSON.message ||
+                                errorMessage;
+
+                        }
+
+                        Swal.fire({
+                            title: "新增失敗",
+                            text: errorMessage,
+                            icon: "error"
+                        });
+
+                        // 失敗時恢復按鈕，允許重新送出
+                        $("#send-btn").prop("disabled", false);
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

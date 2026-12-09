@@ -221,8 +221,7 @@
 
         <div class="demo">
 
-            <div class="logo bg-img"
-                style="background-image: url(images/img01.avif);">
+            <div class="logo bg-img" style="background-image: url(images/img01.avif);">
             </div>
 
             <p class="mytitle05">123</p>
@@ -238,22 +237,22 @@
     <script>
 
         console.log(food);
-
+        $("#foodlist").empty();
         food.forEach(function (item) {
 
             $("#foodlist").append(
                 '<div class="demo">' +
-                    '<div class="logo bg-img" ' +
-                        'style="background-image: url(' + item.PicURL + ');">' +
-                    '</div>' +
+                '<div class="logo bg-img" ' +
+                'style="background-image: url(' + item.PicURL + ');">' +
+                '</div>' +
 
-                    '<p class="mytitle02">' +
-                        '店名：' + item.Name +
-                    '</p>' +
+                '<p class="mytitle02">' +
+                '店名：' + item.Name +
+                '</p>' +
 
-                    '<p class="mytitle04">' +
-                        '電話：' + item.Tel +
-                    '</p>' +
+                '<p class="mytitle04">' +
+                '電話：' + item.Tel +
+                '</p>' +
 
                 '</div>'
             );

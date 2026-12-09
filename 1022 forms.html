@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ch8. Forms(表單)</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/mycss01.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="display-2 fw-900 text-center mt-4 text-bg-dark">ch8. Forms表單</div>
+        <div class="display-5 fw-900 mt-3 text-secondary p-3">1. 基本表單樣式</div>
+        <!-- 
+        label的"for"配對input的"id"
+        可使用sm/lg調整大小
+        input placeholder="xxx" 背景字 用於提醒
+
+        基本類型
+        type:
+        1. "text"=文字欄位 無格式規定
+        2. "password"=遮蔽文字欄位 
+        3. "email"=信箱欄位 會檢查格式 
+        4. "number"=數字欄位 可設定初始值(value) 最大最小值(max/min)
+        5. "file"=附件
+         -->
+        <div class="row">
+            <div class="col-4">
+                <div class="mb-3">
+                    <label for="username" class="form-label">帳號</label>
+                    <input type="text" class="form-control " id="username" placeholder="輸入帳號">
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">密碼</label>
+                    <input type="password" class="form-control form-control-sm" id="password" placeholder="輸入密碼">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">信箱</label>
+                    <input type="email" class="form-control form-control-lg" id="email" placeholder="輸入電子信箱">
+                </div>
+                <div class="mb-3">
+                    <label for="num" class="form-label">人數</label>
+                    <input type="number" class="form-control" id="num" min="0" max="10" value="1">
+                </div>
+                <div class="mb-3">
+                    <label for="formfile" class="form-label">檔案</label>
+                    <input type="file" class="form-control" id="formfile">
+                </div>
+                <div>
+                    <label for="foodlist" class="form-label">點餐(datalist)</label>
+                    <input type="text" class="form-control" id="foodlist" list="datalistOption">
+                    <datalist id="datalistOption">
+                        <option value="義麵"></option>
+                        <option value="披薩"></option>
+                        <option value="燉飯"></option>
+                        <option value="千層麵"></option>
+                    </datalist>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        選單:
+        class="form-select"
+        <option value="xxx">xxx</option> 通常使用相同value與名稱
+        disable禁選 selected預選 可用於第一項說明
+        -->
+        <div class="display-5 fw-900 mt-3 text-secondary p-3">2. 選單 select</div>
+        <div class="row">
+            <div class="col-4">
+                <label for="" class="form-label">選擇縣市</label>
+                <select name="" id="" class="form-select form-select-lg">
+                    <option value="" class="text-center" disabled selected>=====選擇縣市=====</option>
+                    <option value="臺北市">臺北市</option>
+                    <option value="臺中市">臺中市</option>
+                    <option value="高雄市">高雄市</option>
+                    <option value="桃園市">桃園市</option>
+                    <option value="台南市">台南市</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 
+        特殊分類. 單選radio 複選checkbox
+        -->
+        <div class="display-5 fw-900 mt-3 text-secondary p-3">
+            3. checkbox(複選) radio(單選)
+        </div>
+        <!-- 複選checkbox -->
+        <div class="display-8 fw-900 mt-3 text-secondary p-3">checkbox複選</div>
+        <div class="row">
+            <div class="col-12">
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" name="" id="chk01">
+                    <label for="chk01" class="form-check-label">選項01</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" name="" id="chk02">
+                    <label for="chk02" class="form-check-label">選項02</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" name="" id="chk03">
+                    <label for="chk03" class="form-check-label">選項03</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" name="" id="chk04">
+                    <label for="chk04" class="form-check-label">選項04</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 單選radio時 name需設置同名稱 -->
+        <div class="display-8 fw-900 mt-3 text-secondary p-3">radio單選</div>
+        <div class="row">
+            <div class="col-12">
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="myradio" id="rad01">
+                    <label for="rad01" class="form-check-label">選項01</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="myradio" id="rad02">
+                    <label for="rad02" class="form-check-label">選項02</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="myradio" id="rad03">
+                    <label for="rad03" class="form-check-label">選項03</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="myradio" id="rad04">
+                    <label for="rad04" class="form-check-label">選項04</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        特殊分類. switch開關 (用checkbox修改)
+        -->
+        <div class="display-5 fw-900 mt-3 text-secondary p-3">4. switch開關</div>
+        <div class="row">
+            <div class="col-12">
+                <div class="form-check form-switch">
+                    <input type="checkbox" class="form-check-input" name="" id="">
+                    <label for="" class="form-check-label">開/關</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        特殊分類. range拖曳
+        min/max設置數值範圍 step設置拖曳間隔
+        -->
+        <div class="display-5 fw-900 mt-3 text-secondary p-3">5. range</div>
+        <div class="row">
+            <div class="col-4">
+                <div class="mb-3">
+                    <label for="" class="form-label">數量:1~100</label>
+                    <input type="range" class="form-range" min="0" max="100" step="10">
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        特殊分類. span預設文字
+        可前、後放置
+        亦可製成按鈕
+        -->
+        <div class="display-5 fw-900 mt-3 text-secondary p-3">6. span</div>
+        <div class="row">
+            <div class="col-4">
+                <div class="mb-3 input-group">
+                    <span class="input-group-text">帳號</span>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="mb-3 input-group">
+                    <input type="text" class="form-control">
+                    <span class="input-group-text">@gmail.com</span>
+                </div>
+                <div class="mb-3 input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="text" class="form-control">
+                    <span class="input-group-text">NT</span>
+                </div>
+                <div class="mb-3 input-group">
+                    <input type="text" class="form-control">
+                    <button class="btn btn-primary">搜尋</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        特殊分類. floating lables浮動標籤
+        輸入欄位上方浮動字串
+        不同於placeholder屬性，floating lables輸入後不會消失
+        -->
+        <div class="display-5 fw-900 mt-3 text-secondary p-3">
+            7. floating lables(浮動標籤)
+        </div>
+        <div class="row">
+            <div class="col-4">
+                <div class="mb-3 form-floating">
+                    <input type="text" class="form-control">
+                    <label for="username" class="form-label">帳號</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        特殊分類. valid驗證
+        input is-valid合規/is-invalid不合規
+        class="valid-feedback"合規反饋/class="invalid-feedback"不合歸反饋
+        -->
+        <div class="display-5 fw-900 mt-3 text-secondary p-3">8. 表單驗證</div>
+        <div class="row">
+            <div class="col-4">
+                <div class="mb-3">
+                    <label for="username" class="form-label">帳號</label>
+                    <input type="text" class="form-control is-valid" id="username" placeholder="輸入帳號">
+                    <div class="valid-feedback">帳號輸入符合規定</div>
+                    <div class="invalid-feedback">帳號輸入不符合規定</div>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">密碼</label>
+                    <input type="password" class="form-control is-invalid form-control-sm" id="password" placeholder="輸入密碼">
+                    <div class="valid-feedback">密碼輸入符合規定</div>
+                    <div class="invalid-feedback">密碼輸入不符合規定</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
